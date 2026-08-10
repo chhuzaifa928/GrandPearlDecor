@@ -4,6 +4,8 @@ A full-stack event decor booking platform: a public website for browsing decor p
 
 Built with **Next.js (App Router)**, **Tailwind CSS**, and **Supabase** (Postgres, Auth, Storage).
 
+**Live site:** [grand-pearl-decor-nine.vercel.app](https://grand-pearl-decor-nine.vercel.app/)
+
 ---
 
 ## Features
@@ -100,10 +102,12 @@ npm run dev
 
 ## Deployment
 
-Deployed on [Vercel](https://vercel.com):
+Deployed on [Vercel](https://vercel.com) at [grand-pearl-decor-nine.vercel.app](https://grand-pearl-decor-nine.vercel.app/).
+
+To deploy your own instance (e.g. a staging copy):
 
 1. Import this repository at [vercel.com/new](https://vercel.com/new)
-2. Add the environment variables from the table above in the project settings
+2. Add the environment variables from the table above in the project settings — including `NEXT_PUBLIC_SITE_URL` set to your deployment's URL, so email links point to the right place
 3. Deploy — no additional build configuration needed
 
 ---
