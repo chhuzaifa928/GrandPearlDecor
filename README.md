@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Grand Pearl Decor
 
-## Getting Started
+Client-facing event decor site + admin dashboard, built with Next.js (App Router), Tailwind CSS, and Supabase.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. **Install dependencies** (already done for you):
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Run the database schema.** In your Supabase project's SQL Editor, run these two files in order:
+   - `supabase/schema.sql` — tables (categories, decor_packages, bookings, testimonials, faqs, site_content), RLS policies, and the 9 seeded event categories.
+   - `supabase/storage.sql` — creates the `decor-images` storage bucket used for photo uploads.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Create your admin login.** In the Supabase dashboard: Authentication → Users → Add user (email + password). Then in the SQL Editor:
+   ```sql
+   insert into admin_users (id) values ('<the user id you just created>');
+   ```
+   Only users listed in `admin_users` can sign into `/admin` — creating an auth user alone is not enough.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. **Env vars** are already set in `.env.local` (gitignored). `.env.local.example` shows the required keys.
 
-## Learn More
+5. **Run the dev server:**
+   ```bash
+   npm run dev
+   ```
+   - Public site: http://localhost:3000
+   - Admin dashboard: http://localhost:3000/admin/login
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/(site)` — public website (home, category galleries, decor detail, booking form)
+- `src/app/admin/(auth)/login` — admin sign-in (outside the auth-protected layout)
+- `src/app/admin/(dashboard)` — protected admin dashboard (overview, bookings, portfolio CRUD, site content/CMS)
+- `src/lib/supabase` — browser/server Supabase clients + session-refresh middleware
+- `src/lib/data` — data-fetching helpers (public reads vs admin reads)
+- `supabase/` — SQL schema and storage bucket setup to run against your Supabase project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Not yet implemented
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Automated email notifications on booking accept/reject (needs an email provider like Resend — no credentials were provided).
+- Analytics/reports page beyond the basic booking counts on the admin overview.
+- Date-picker *availability* checking on the booking form (currently just collects a requested date).
