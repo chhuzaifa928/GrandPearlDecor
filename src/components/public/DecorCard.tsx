@@ -8,7 +8,7 @@ export function DecorCard({ decor }: { decor: DecorPackage }) {
   return (
     <Link
       href={`/decor/${decor.slug}`}
-      className="group overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:border-gold hover:shadow-lg"
+      className="group overflow-hidden rounded-2xl border border-neutral-200 bg-white transition hover:-translate-y-0.5 hover:border-gold hover:shadow-lg"
     >
       <div className="aspect-[4/3] overflow-hidden bg-neutral-100">
         {cover ? (

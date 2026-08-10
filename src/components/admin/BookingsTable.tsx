@@ -91,6 +91,7 @@ export function BookingsTable({ bookings }: { bookings: Booking[] }) {
             <div className="mt-3 grid gap-1 text-sm text-neutral-300 sm:grid-cols-2">
               <p>
                 <span className="text-neutral-500">Event date:</span> {booking.event_date}
+                {booking.event_time && ` at ${booking.event_time}`}
               </p>
               {booking.decor_package && (
                 <p>

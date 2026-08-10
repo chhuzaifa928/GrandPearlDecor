@@ -1,4 +1,5 @@
 import { BookingForm } from "@/components/public/BookingForm";
+import { getBookedDates } from "@/lib/data/public";
 
 export default async function BookingPage({
   searchParams,
@@ -6,6 +7,7 @@ export default async function BookingPage({
   searchParams: Promise<{ decor?: string }>;
 }) {
   const { decor } = await searchParams;
+  const bookedDates = await getBookedDates();
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
@@ -21,7 +23,7 @@ export default async function BookingPage({
       </p>
 
       <div className="mt-10">
-        <BookingForm decorSlug={decor} />
+        <BookingForm decorSlug={decor} bookedDates={bookedDates} />
       </div>
     </div>
   );

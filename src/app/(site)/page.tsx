@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CategoryCard } from "@/components/public/CategoryCard";
 import { DecorCard } from "@/components/public/DecorCard";
+import { StarRatingDisplay } from "@/components/public/StarRatingDisplay";
 import {
   getCategories,
   getFeaturedDecorPackages,
@@ -13,6 +14,24 @@ const DEFAULT_HERO = {
   subtitle:
     "From Nikkah to corporate galas, we design and build bespoke event decor across Pakistan — tailored to your story.",
 };
+
+const STEPS = [
+  {
+    number: "01",
+    title: "Browse & choose",
+    description: "Explore packages across 9 event categories and find the look that fits your vision.",
+  },
+  {
+    number: "02",
+    title: "Request a booking",
+    description: "Send us your event date and details — no account or payment needed to inquire.",
+  },
+  {
+    number: "03",
+    title: "We bring it to life",
+    description: "Once confirmed, our team handles setup so you can focus on the celebration.",
+  },
+];
 
 export default async function HomePage() {
   const [categories, featuredDecors, testimonials, heroContent] = await Promise.all([
@@ -49,6 +68,18 @@ export default async function HomePage() {
               Browse Categories
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
+          {STEPS.map((step) => (
+            <div key={step.number}>
+              <span className="font-display text-3xl text-gold">{step.number}</span>
+              <h3 className="mt-2 font-display text-lg text-neutral-900">{step.title}</h3>
+              <p className="mt-1 text-sm text-neutral-600">{step.description}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -104,9 +135,10 @@ export default async function HomePage() {
               {testimonials.map((t) => (
                 <blockquote
                   key={t.id}
-                  className="rounded-2xl border border-neutral-200 bg-white p-6 text-sm text-neutral-700"
+                  className="rounded-2xl border border-neutral-200 bg-white p-6 text-sm text-neutral-700 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  &ldquo;{t.content}&rdquo;
+                  <StarRatingDisplay rating={t.rating} />
+                  <p className="mt-3">&ldquo;{t.content}&rdquo;</p>
                   <footer className="mt-4 font-medium text-neutral-900">
                     &mdash; {t.client_name}
                   </footer>

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/public/Breadcrumbs";
 import { DecorCard } from "@/components/public/DecorCard";
 import { getCategoryBySlug, getDecorPackagesByCategory } from "@/lib/data/public";
 
@@ -25,7 +26,14 @@ export default async function CategoryPage({
       )}
 
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <span className="text-xs font-medium uppercase tracking-[0.2em] text-gold-dark">
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Categories", href: "/#categories" },
+            { label: category.name },
+          ]}
+        />
+        <span className="mt-4 block text-xs font-medium uppercase tracking-[0.2em] text-gold-dark">
           Category
         </span>
         <h1 className="mt-2 font-display text-3xl text-neutral-900 sm:text-4xl">

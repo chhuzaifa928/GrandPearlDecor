@@ -69,6 +69,7 @@ create table if not exists bookings (
   client_email text not null,
   client_phone text,
   event_date date not null,
+  event_time time,
   event_details text,
   status booking_status not null default 'pending',
   admin_notes text,
@@ -162,6 +163,15 @@ create policy "public read site_content" on site_content for select using (true)
 
 -- Public can create bookings, but not read/update/delete them
 create policy "public insert bookings" on bookings for insert with check (true);
+
+-- Exposes only the dates of confirmed (approved) bookings — no client PII —
+-- so the public booking form can warn about/block already-booked dates.
+create or replace view public_booked_dates as
+select distinct event_date
+from bookings
+where status = 'approved';
+
+grant select on public_booked_dates to anon, authenticated;
 
 -- Public-safe view: exposes only what's needed to validate + label a review
 -- link, none of the client's contact details from the underlying bookings row.

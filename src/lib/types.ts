@@ -41,6 +41,7 @@ export interface Booking {
   client_email: string;
   client_phone: string | null;
   event_date: string;
+  event_time: string | null;
   event_details: string | null;
   status: BookingStatus;
   admin_notes: string | null;

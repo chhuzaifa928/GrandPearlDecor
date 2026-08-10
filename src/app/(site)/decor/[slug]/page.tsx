@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/public/Breadcrumbs";
 import { getDecorPackageBySlug } from "@/lib/data/public";
 
 export default async function DecorDetailPage({
@@ -15,10 +16,19 @@ export default async function DecorDetailPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          ...(decor.category
+            ? [{ label: decor.category.name, href: `/categories/${decor.category.slug}` }]
+            : []),
+          { label: decor.title },
+        ]}
+      />
       {decor.category && (
         <Link
           href={`/categories/${decor.category.slug}`}
-          className="text-xs font-medium uppercase tracking-[0.2em] text-gold-dark"
+          className="mt-4 block text-xs font-medium uppercase tracking-[0.2em] text-gold-dark"
         >
           {decor.category.name}
         </Link>

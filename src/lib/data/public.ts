@@ -72,6 +72,12 @@ export async function getFaqs(): Promise<Faq[]> {
   return data ?? [];
 }
 
+export async function getBookedDates(): Promise<string[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("public_booked_dates").select("event_date");
+  return (data ?? []).map((row) => row.event_date as string);
+}
+
 export async function getSiteContent(key: string): Promise<Record<string, unknown> | null> {
   const supabase = await createClient();
   const { data } = await supabase
